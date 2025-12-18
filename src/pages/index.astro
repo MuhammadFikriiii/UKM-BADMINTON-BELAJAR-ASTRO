@@ -1,0 +1,452 @@
+---
+// index.astro - UKM Badminton STIE Pancasetia
+---
+
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UKM Badminton STIE Pancasetia | Official Website</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    
+    <!-- Libraries -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+    <script is:inline src="https://cdn.tailwindcss.com"></script>
+    <script is:inline>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: '#ac1234',
+                        brandLight: '#c41a3f',
+                    }
+                }
+            }
+        }
+    </script>
+    <script is:inline src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script is:inline src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</head>
+
+<body x-data="{ mobileMenu: false, scrolled: false }" @scroll.window="scrolled = (window.pageYOffset > 50)" class="antialiased bg-brand">
+
+    <!-- Navigasi -->
+    <nav :class="scrolled ? 'glass-header py-4' : 'bg-transparent py-6 lg:py-10'" class="fixed w-full z-50 transition-all duration-500 px-6 lg:px-12">
+        <div class="max-w-screen-2xl mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-3 lg:space-x-4">
+                <div class="w-10 h-10 lg:w-14 lg:h-14 bg-white rounded-xl flex items-center justify-center shadow-xl">
+                    <svg class="w-7 h-7 lg:w-10 lg:h-10 text-brand" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M21,16.5C21,16.88 20.79,17.21 20.47,17.38L12.57,21.82C12.41,21.94 12.21,22 12,22C11.79,22 11.59,21.94 11.43,21.82L3.53,17.38C3.21,17.21 3,16.88 3,16.5V7.5C3,7.12 3.21,6.79 3.53,6.62L11.43,2.18C11.59,2.06 11.79,2 12,2C12.21,2 12.41,2.06 12.57,2.18L20.47,6.62C20.79,6.79 21,7.12 21,7.5V16.5Z M12,4.15L5,8.09V15.91L12,19.85L19,15.91V8.09L12,4.15Z M12,10.5C11.17,10.5 10.5,11.17 10.5,12C10.5,12.83 11.17,13.5 12,13.5C12.83,13.5 13.5,12.83 13.5,12C13.5,11.17 12.83,10.5 12,10.5Z"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="font-extrabold text-lg lg:text-2xl tracking-tighter leading-none text-white">BADMINTON</h1>
+                    <p class="text-[8px] lg:text-[10px] font-bold tracking-[0.2em] opacity-80 uppercase text-white">STIE Pancasetia</p>
+                </div>
+            </div>
+            
+            <div class="hidden lg:flex items-center space-x-10">
+                <a href="#home" class="nav-link text-xs uppercase tracking-widest text-white">Beranda</a>
+                <a href="#tentang" class="nav-link text-xs uppercase tracking-widest text-white">Profil</a>
+                <a href="#prestasi" class="nav-link text-xs uppercase tracking-widest text-white">Prestasi</a>
+                <a href="#galeri" class="nav-link text-xs uppercase tracking-widest text-white">Galeri</a>
+                <a href="#testi" class="nav-link text-xs uppercase tracking-widest text-white">Suara Atlet</a>
+                <a href="#berita" class="nav-link text-xs uppercase tracking-widest text-white">Berita</a>
+                <a href="#kontak" class="bg-white text-brand px-8 py-3 rounded-full font-black text-xs uppercase tracking-[0.2em] hover:shadow-2xl transition-all transform hover:-translate-y-1">Gabung</a>
+            </div>
+
+            <button @click="mobileMenu = !mobileMenu" class="lg:hidden w-10 h-10 flex items-center justify-center rounded-xl bg-white/10 text-white">
+                <svg x-show="!mobileMenu" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                <svg x-show="mobileMenu" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+        </div>
+
+        <!-- Menu Mobile -->
+        <div x-show="mobileMenu" x-transition class="lg:hidden absolute top-full left-0 w-full bg-brand p-8 flex flex-col space-y-6 border-t border-white/10 shadow-2xl">
+            <a @click="mobileMenu = false" href="#home" class="text-xl font-black text-white">Beranda</a>
+            <a @click="mobileMenu = false" href="#tentang" class="text-xl font-black text-white">Profil</a>
+            <a @click="mobileMenu = false" href="#prestasi" class="text-xl font-black text-white">Prestasi</a>
+            <a @click="mobileMenu = false" href="#galeri" class="text-xl font-black text-white">Galeri</a>
+            <a @click="mobileMenu = false" href="#berita" class="text-xl font-black text-white">Berita</a>
+            <a @click="mobileMenu = false" href="#kontak" class="bg-white text-brand py-4 rounded-xl text-center font-black uppercase tracking-widest text-sm shadow-xl">Daftar Sekarang</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center hero-mesh overflow-hidden px-6 pt-32 lg:pt-48 pb-20">
+        <div class="absolute inset-0 opacity-20 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]"></div>
+        
+        <div class="relative z-10 max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+            <div data-aos="fade-right" data-aos-duration="1200">
+                <div class="inline-flex items-center space-x-4 mb-6">
+                    <span class="w-8 lg:w-12 h-1 bg-white rounded-full"></span>
+                    <span class="text-[10px] lg:text-sm font-black tracking-[0.4em] uppercase text-white/70">Situs Resmi UKM</span>
+                </div>
+                <h2 class="text-6xl md:text-7xl lg:text-9xl font-black leading-[0.85] mb-8 tracking-tighter text-white">
+                    THE <br> <span class="text-stroke">POWER</span> <br> OF SMASH
+                </h2>
+                <p class="text-lg lg:text-2xl text-white/80 max-w-xl leading-relaxed mb-12 font-medium">
+                    Jadilah bagian dari revolusi bulutangkis di STIE Pancasetia. Kami membentuk juara, membangun disiplin, dan menciptakan sejarah.
+                </p>
+                <div class="flex flex-col sm:flex-row items-center gap-6 mb-16 lg:mb-20">
+                    <a href="#kontak" class="w-full sm:w-auto px-10 py-5 bg-white text-brand rounded-2xl font-black text-sm uppercase tracking-widest transition-all hover:scale-105 shadow-2xl flex items-center justify-center group">
+                        Daftar Sekarang
+                        <svg class="w-5 h-5 ml-3 transform group-hover:translate-x-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
+                    </a>
+                    <a href="#tentang" class="w-full sm:w-auto px-10 py-5 border-2 border-white/30 text-white rounded-2xl font-black text-sm uppercase tracking-widest transition-all hover:bg-white/10 flex items-center justify-center">
+                        Kenali Kami
+                    </a>
+                </div>
+                
+                <!-- Statistik Grid -->
+                <div class="grid grid-cols-3 gap-4 lg:gap-8 max-w-2xl">
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-4 lg:p-6 backdrop-blur-sm">
+                        <span class="block text-2xl lg:text-4xl font-black text-white">200+</span>
+                        <span class="text-[8px] lg:text-[10px] uppercase tracking-widest font-bold text-white/50">Anggota</span>
+                    </div>
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-4 lg:p-6 backdrop-blur-sm">
+                        <span class="block text-2xl lg:text-4xl font-black text-white">50+</span>
+                        <span class="text-[8px] lg:text-[10px] uppercase tracking-widest font-bold text-white/50">Trofi</span>
+                    </div>
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-4 lg:p-6 backdrop-blur-sm">
+                        <span class="block text-2xl lg:text-4xl font-black text-white">12+</span>
+                        <span class="text-[8px] lg:text-[10px] uppercase tracking-widest font-bold text-white/50">Event / Thn</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="relative hidden lg:block" data-aos="zoom-in" data-aos-duration="1500">
+                <div class="relative z-10 floating-shuttle">
+                    <img src="https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?q=80&w=2070&auto=format&fit=crop" class="rounded-[4rem] shadow-2xl border-[12px] border-white/10 w-full aspect-[4/5] object-cover" alt="UKM Badminton">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Tentang, Visi, Misi & Jadwal -->
+    <section id="tentang" class="py-24 lg:py-32 bg-white rounded-t-[3rem] lg:rounded-t-[6rem] -mt-12 relative z-20">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-16 lg:gap-24 items-start">
+                <div data-aos="fade-up">
+                    <span class="text-xs font-black tracking-[0.5em] text-gray-400 uppercase mb-6 block">Profil Organisasi</span>
+                    <h3 class="text-4xl lg:text-6xl font-black text-brand mb-8 leading-tight">Membangun Karakter Melalui Bulutangkis.</h3>
+                    <p class="text-lg lg:text-xl text-gray-600 leading-relaxed mb-10 font-medium">
+                        UKM Badminton STIE Pancasetia berdiri sebagai wadah bagi mahasiswa untuk menyalurkan bakat olahraga sekaligus mengasah jiwa kepemimpinan. Sejak 2010, kami telah mencetak atlet-atlet yang berprestasi di tingkat regional maupun nasional.
+                    </p>
+                    
+                    <div class="bg-brand text-white p-8 lg:p-10 rounded-[3rem] shadow-2xl">
+                        <div class="flex items-center space-x-6 mb-6">
+                            <div class="w-14 h-14 bg-white/20 rounded-2xl flex items-center justify-center">
+                                <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                            </div>
+                            <div>
+                                <h4 class="text-xl lg:text-2xl font-black">Jadwal Latihan</h4>
+                                <p class="text-white/60 text-sm">Rutin Setiap Minggu</p>
+                            </div>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-center border-b border-white/10 pb-4">
+                                <span class="font-bold">Hari Latihan</span>
+                                <span class="bg-white text-brand px-4 py-1 rounded-full text-xs font-black uppercase">Senin</span>
+                            </div>
+                            <div class="flex justify-between items-center border-b border-white/10 pb-4">
+                                <span class="font-bold">Waktu</span>
+                                <span class="font-black">16:00 - 20:00 WITA</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="font-bold">Lokasi</span>
+                                <span class="font-black">GOR Pancasetia</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid gap-8 lg:pt-12" data-aos="fade-left">
+                    <div class="p-10 rounded-[3rem] bg-gray-50 border-2 border-transparent hover:border-brand/10 transition-all group">
+                        <div class="w-12 h-12 bg-brand text-white rounded-2xl flex items-center justify-center mb-6 shadow-lg group-hover:scale-110 transition-transform">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                        </div>
+                        <h4 class="text-2xl font-black text-brand mb-4 uppercase">Visi</h4>
+                        <p class="text-gray-500 font-medium leading-relaxed">Menjadi organisasi olahraga mahasiswa yang unggul, profesional, dan berorientasi pada prestasi nasional dengan menjunjung tinggi sportivitas.</p>
+                    </div>
+
+                    <div class="p-10 rounded-[3rem] bg-gray-50 border-2 border-transparent hover:border-brand/10 transition-all group">
+                        <div class="w-12 h-12 bg-brand text-white rounded-2xl flex items-center justify-center mb-6 shadow-lg group-hover:scale-110 transition-transform">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
+                        </div>
+                        <h4 class="text-2xl font-black text-brand mb-4 uppercase">Misi</h4>
+                        <ul class="space-y-4 text-gray-500 font-medium text-sm">
+                            <li class="flex items-start">
+                                <span class="w-1.5 h-1.5 bg-brand rounded-full mt-2 mr-3 shrink-0"></span>
+                                Mengembangkan sistem latihan yang terintegrasi dan berkelanjutan.
+                            </li>
+                            <li class="flex items-start">
+                                <span class="w-1.5 h-1.5 bg-brand rounded-full mt-2 mr-3 shrink-0"></span>
+                                Memfasilitasi anggota untuk berkompetisi di berbagai tingkat kejuaraan.
+                            </li>
+                            <li class="flex items-start">
+                                <span class="w-1.5 h-1.5 bg-brand rounded-full mt-2 mr-3 shrink-0"></span>
+                                Membangun rasa kekeluargaan yang erat antar seluruh anggota UKM.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Prestasi -->
+    <section id="prestasi" class="py-24 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 lg:mb-20" data-aos="fade-up">
+                <span class="text-xs font-black tracking-[0.5em] text-gray-400 uppercase mb-4 block">Hall of Fame</span>
+                <h3 class="text-4xl lg:text-6xl font-black text-brand italic uppercase">Lemari Kejayaan.</h3>
+            </div>
+            
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Card Prestasi -->
+                {[1,2,3,4].map((i) => (
+                    <div class="bg-white p-10 rounded-[3rem] shadow-xl hover:-translate-y-4 transition-all group" data-aos="fade-up" data-aos-delay={i * 100}>
+                        <div class="w-16 h-16 bg-brand/10 text-brand rounded-2xl flex items-center justify-center mb-8 group-hover:bg-brand group-hover:text-white transition-all">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path></svg>
+                        </div>
+                        <h4 class="text-2xl font-black text-brand mb-3">Juara {i}</h4>
+                        <p class="text-[10px] font-black uppercase text-gray-400 tracking-widest mb-6">Tingkat Mahasiswa {2024-i}</p>
+                        <p class="text-gray-500 text-sm font-medium">Berhasil mempertahankan gelar di kategori Ganda Putra selama dua musim berturut-turut.</p>
+                    </div>
+                ))}
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Berita (5 Item) -->
+    <section id="berita" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-16" data-aos="fade-up">
+                <div>
+                    <span class="text-xs font-black tracking-[0.5em] text-gray-400 uppercase mb-4 block">Warta UKM</span>
+                    <h3 class="text-4xl lg:text-6xl font-black text-brand italic">Update Terbaru.</h3>
+                </div>
+                <a href="#" class="mt-8 lg:mt-0 font-black text-brand uppercase text-xs tracking-widest flex items-center group">
+                    Lihat Semua <svg class="w-5 h-5 ml-2 group-hover:translate-x-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                </a>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Berita 1 - 5 -->
+                {[1,2,3,4,5].map((i) => (
+                    <article class="group bg-gray-50 rounded-[3rem] overflow-hidden transition-all hover:bg-white hover:shadow-2xl border-2 border-transparent hover:border-brand/5" data-aos="fade-up" data-aos-delay={i * 50}>
+                        <div class="h-56 overflow-hidden">
+                            <img src={`https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?q=80&w=2070&auto=format&fit=crop&sig=${i}`} class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="News" />
+                        </div>
+                        <div class="p-10">
+                            <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-4">1{i} Juni 2024</p>
+                            <h4 class="text-2xl font-black text-brand mb-6 leading-tight">Headline Berita Utama #{i} Mengenai Kegiatan UKM</h4>
+                            <p class="text-gray-500 text-sm mb-8 line-clamp-2">Deskripsi singkat mengenai berita yang terjadi dilingkungan UKM Badminton STIE Pancasetia...</p>
+                            <div class="w-12 h-1 bg-brand/20 group-hover:w-full transition-all duration-500"></div>
+                        </div>
+                    </article>
+                ))}
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Suara Atlet (Testimoni Merah) -->
+    <section id="testi" class="py-24 bg-gray-50 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6">
+            <h3 class="text-4xl lg:text-6xl font-black text-brand text-center mb-20" data-aos="fade-up">Suara Atlet.</h3>
+            <div class="grid lg:grid-cols-3 gap-8">
+                <!-- Testimoni 1 -->
+                <div class="bg-brand text-white p-12 rounded-[3.5rem] shadow-2xl relative" data-aos="fade-up">
+                    <p class="text-xl font-bold italic leading-relaxed mb-10">"UKM ini bukan sekadar tempat latihan, tapi keluarga kedua. Saya belajar banyak hal di sini."</p>
+                    <div class="flex items-center space-x-4">
+                        <div class="w-14 h-14 bg-white/20 rounded-2xl flex items-center justify-center font-black text-xl">A</div>
+                        <div>
+                            <p class="font-black text-lg leading-none">Angga Saputra</p>
+                            <p class="text-[10px] uppercase opacity-50 tracking-widest mt-1">Manajemen '21</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Testimoni 2 -->
+                <div class="bg-brand text-white p-12 rounded-[3.5rem] shadow-2xl relative lg:scale-105 z-10" data-aos="fade-up" data-aos-delay="100">
+                    <p class="text-xl font-bold italic leading-relaxed mb-10">"Disiplin dan semangat juang yang saya dapatkan di lapangan sangat membantu dalam studi saya."</p>
+                    <div class="flex items-center space-x-4">
+                        <div class="w-14 h-14 bg-white/20 rounded-2xl flex items-center justify-center font-black text-xl">L</div>
+                        <div>
+                            <p class="font-black text-lg leading-none">Laila Safitri</p>
+                            <p class="text-[10px] uppercase opacity-50 tracking-widest mt-1">Akuntansi '22</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Testimoni 3 -->
+                <div class="bg-brand text-white p-12 rounded-[3.5rem] shadow-2xl relative" data-aos="fade-up" data-aos-delay="200">
+                    <p class="text-xl font-bold italic leading-relaxed mb-10">"Fasilitas dan pelatihnya sangat profesional, membuat kami selalu semangat berkembang."</p>
+                    <div class="flex items-center space-x-4">
+                        <div class="w-14 h-14 bg-white/20 rounded-2xl flex items-center justify-center font-black text-xl">D</div>
+                        <div>
+                            <p class="font-black text-lg leading-none">Dedy Wijaya</p>
+                            <p class="text-[10px] uppercase opacity-50 tracking-widest mt-1">Manajemen '20</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Kontak & Form -->
+    <section id="kontak" class="py-24 lg:py-32 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="bg-brand rounded-[4rem] lg:rounded-[6rem] overflow-hidden flex flex-col lg:flex-row shadow-3xl border-[12px] border-white/5">
+                <div class="p-12 lg:p-24 lg:w-1/2 flex flex-col justify-center text-white">
+                    <h3 class="text-5xl lg:text-7xl font-black mb-8 leading-tight">Siap Untuk <br> Smash?</h3>
+                    <p class="text-xl text-white/70 mb-12 font-medium">Jangan ragu untuk bergabung dan tunjukkan potensi terbaikmu di lapangan.</p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-center space-x-6 bg-white/5 p-4 rounded-2xl border border-white/10">
+                            <div class="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center shrink-0">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                            </div>
+                            <span class="font-bold text-sm lg:text-base">badminton@stiep.ac.id</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-10 lg:p-24 lg:w-1/2">
+                    <form @submit.prevent="alert('Registrasi anda sedang diproses.')" class="space-y-6">
+                        <div class="group">
+                            <label class="text-[10px] font-black uppercase text-gray-400 tracking-[0.2em] mb-3 block">Identitas Lengkap</label>
+                            <input type="text" required class="w-full px-8 py-5 rounded-2xl bg-gray-50 border-2 border-transparent focus:border-brand focus:bg-white focus:outline-none transition-all font-bold text-brand" placeholder="Nama Lengkap Anda" />
+                        </div>
+                        <div class="group">
+                            <label class="text-[10px] font-black uppercase text-gray-400 tracking-[0.2em] mb-3 block">Nomor Aktif</label>
+                            <input type="tel" required class="w-full px-8 py-5 rounded-2xl bg-gray-50 border-2 border-transparent focus:border-brand focus:bg-white focus:outline-none transition-all font-bold text-brand" placeholder="Nomor WhatsApp" />
+                        </div>
+                        <div class="group">
+                            <label class="text-[10px] font-black uppercase text-gray-400 tracking-[0.2em] mb-3 block">Minat / Posisi</label>
+                            <select class="w-full px-8 py-5 rounded-2xl bg-gray-50 border-2 border-transparent focus:border-brand focus:bg-white focus:outline-none transition-all font-bold text-brand appearance-none">
+                                <option>Single Player</option>
+                                <option>Double Player</option>
+                                <option>Hobi / Fun Game</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="w-full py-6 bg-brand text-white rounded-2xl font-black uppercase tracking-widest text-sm shadow-xl hover:shadow-2xl hover:scale-[1.02] transition-all transform active:scale-95">
+                            Kirim Formulir Pendaftaran
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brand py-16 lg:py-24 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col items-center">
+            <div class="flex items-center space-x-4 mb-10">
+                <div class="w-10 h-10 bg-white rounded-xl flex items-center justify-center font-black text-brand">B</div>
+                <span class="font-black text-white text-xl tracking-tighter">BADMINTON STIEP</span>
+            </div>
+            <p class="text-white/30 text-[10px] font-black uppercase tracking-[0.5em] text-center leading-loose">
+                © 2024 UKM Badminton STIE Pancasetia. <br>
+                #SmashWithHeart #STIEPJaya #ChampionDNA
+            </p>
+        </div>
+    </footer>
+
+    <!-- Galeri Scripts & Style -->
+    <script is:inline>
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100,
+            easing: 'ease-out-cubic'
+        });
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+
+</body>
+
+<style is:global>
+    body {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .glass-header {
+        background: rgba(172, 18, 52, 0.95);
+        backdrop-filter: blur(15px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .hero-mesh {
+        background-color: #ac1234;
+        background-image: 
+            radial-gradient(at 0% 0%, hsla(347,87%,25%,1) 0, transparent 50%), 
+            radial-gradient(at 100% 0%, hsla(347,87%,20%,1) 0, transparent 50%);
+    }
+    .text-stroke {
+        -webkit-text-stroke: 1px rgba(255,255,255,0.3);
+        color: transparent;
+    }
+    .nav-link {
+        position: relative;
+        font-weight: 700;
+        transition: all 0.3s ease;
+    }
+    .nav-link::after {
+        content: '';
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: white;
+        transition: width 0.3s ease;
+    }
+    .nav-link:hover::after {
+        width: 100%;
+    }
+    .floating-shuttle {
+        animation: float 6s ease-in-out infinite;
+    }
+    @keyframes float {
+        0%, 100% { transform: translateY(0) rotate(0deg); }
+        50% { transform: translateY(-30px) rotate(5deg); }
+    }
+    
+    /* Horizontal Gallery Scroll */
+    .horizontal-gallery {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        gap: 1.5rem;
+        scrollbar-width: none;
+    }
+    .horizontal-gallery::-webkit-scrollbar { display: none; }
+    .gallery-item {
+        flex: 0 0 85%;
+        scroll-snap-align: center;
+        border-radius: 2.5rem;
+        overflow: hidden;
+        aspect-ratio: 4/3;
+        position: relative;
+    }
+    @media (min-width: 1024px) { .gallery-item { flex: 0 0 40%; aspect-ratio: 16/9; } }
+    
+    .custom-scrollbar::-webkit-scrollbar { height: 6px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: rgba(0,0,0,0.05); }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #ac1234; border-radius: 10px; }
+</style>
+</html>
